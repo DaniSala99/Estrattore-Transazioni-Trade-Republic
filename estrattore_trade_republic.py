@@ -495,20 +495,36 @@ def write_csv(transactions: List[Dict[str, str]], output_path: str):
 def main():
     """Funzione principale del programma"""
     
+    # =============================================================================
+    # CONFIGURAZIONE PERCORSI PREDEFINITI
+    # Modifica questi percorsi secondo le tue necessità
+    # =============================================================================
+    PDF_INPUT = 'Account_statement.pdf'
+    CSV_OUTPUT = 'trade_transactions.csv'
+    
     # Gestione argomenti da linea di comando
     if len(sys.argv) == 3:
         pdf_path = sys.argv[1]
         output_path = sys.argv[2]
     elif len(sys.argv) == 1:
-        # Se non ci sono argomenti, chiedi i percorsi all'utente
+        # Usa i percorsi predefiniti
+        pdf_path = PDF_INPUT
+        output_path = CSV_OUTPUT
         print("=" * 80)
         print("ESTRATTORE TRANSAZIONI TRADE REPUBLIC")
         print("=" * 80)
-        pdf_path = input("\nInserisci il percorso del file PDF: ").strip()
-        output_path = input("Inserisci il percorso del file CSV di output: ").strip()
+        print(f"\nUtilizzo percorsi predefiniti:")
+        print(f"  PDF Input:  {pdf_path}")
+        print(f"  CSV Output: {output_path}")
+        print("\nPer usare percorsi diversi, esegui:")
+        print("  python estrattore_trade_republic.py <input.pdf> <output.csv>")
+        risposta = input("\nProcedere? (s/n): ").strip().lower()
+        if risposta != 's':
+            print("Operazione annullata.")
+            sys.exit(0)
     else:
         print("Uso: python estrattore_trade_republic.py [input.pdf] [output.csv]")
-        print("     oppure esegui senza argomenti per inserire i percorsi interattivamente")
+        print("\nSe eseguito senza argomenti, utilizza i percorsi predefiniti nel codice.")
         sys.exit(1)
 
     # Validazione file input
